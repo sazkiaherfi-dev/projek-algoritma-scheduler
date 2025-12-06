@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Profil - Scheduler</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+  <style>
+    .content-card{padding:20px;background:white;border-radius:8px;box-shadow:0 2px 8px rgba(0,0,0,0.06)}
+    .form-group{margin-bottom:12px}
+    label{display:block;font-weight:600;margin-bottom:6px}
+    input{padding:8px;border-radius:4px;border:1px solid #ddd;width:100%}
+    .btn{padding:8px 12px;border-radius:5px;border:none;cursor:pointer}
+    .btn-primary{background:#3498db;color:white}
+  </style>
+</head>
+<body>
+  <div class="dashboard-container">
+    <aside class="sidebar">
+      <div class="logo"><i class="fas fa-calendar-check"></i> Scheduler</div>
+      <nav>
+        <a href="dashboard.html" class="nav-item"> <i class="fas fa-home"></i> Dashboard</a>
+        <a href="jadwal.html" class="nav-item"> <i class="fas fa-calendar-alt"></i> Jadwal</a>
+        <a href="tugas.html" class="nav-item"> <i class="fas fa-tasks"></i> Tugas</a>
+        <!-- Kalender removed -->
+        <a href="profil.html" class="nav-item active"> <i class="fas fa-user"></i> Profil</a>
+        <a href="login.html" class="nav-item logout-item" onclick="handleLogout(event)"> <i class="fas fa-sign-out-alt"></i> Logout</a>
+      </nav>
+    </aside>
+
+    <div class="dashboard-main">
+      <header class="dashboard-header">
+        <div class="header-title"><h1>Profil</h1><p id="current-date-profil"></p></div>
+        <div class="user-info"><div class="user-avatar" id="user-avatar-profil">U</div><div class="user-name"><span id="user-username-profil">User</span><span>Online</span></div></div>
+      </header>
+
+      <main class="main-content">
+        <section class="content-card">
+          <h2>Informasi Akun</h2>
+          <form id="profile-form">
+            <div class="form-group"><label for="prof-username">Username</label><input id="prof-username"/></div>
+            <div class="form-group"><label for="prof-email">Email</label><input id="prof-email" type="email"/></div>
+            <div class="form-group"><label for="prof-phone">Nomor Telepon</label><input id="prof-phone"/></div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;"><button type="button" class="btn btn-primary" onclick="saveProfile()">Simpan</button></div>
+          </form>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script>
+    function saveProfile(){
+      const username = document.getElementById('prof-username').value.trim();
+      const email = document.getElementById('prof-email').value.trim();
+      const phone = document.getElementById('prof-phone').value.trim();
+      const obj = { username, email, phone };
+      localStorage.setItem('loggedInUser', JSON.stringify(obj));
+      alert('Profil tersimpan');
+      location.reload();
+    }
+
+    document.addEventListener('DOMContentLoaded',()=>{
+      const logged = localStorage.getItem('loggedInUser');
+      if (logged){ const u=JSON.parse(logged); document.getElementById('prof-username').value = u.username || ''; document.getElementById('prof-email').value = u.email || ''; document.getElementById('prof-phone').value = u.phone || ''; document.getElementById('user-username-profil').textContent = u.username || 'User'; document.getElementById('user-avatar-profil').textContent = (u.username||'U').charAt(0).toUpperCase(); }
+      document.getElementById('current-date-profil').textContent = new Date().toLocaleDateString('id-ID',{weekday:'long', day:'numeric', month:'long', year:'numeric'});
+    });
+  </script>
+  <script src="script.js"></script>
+</body>
+</html>
